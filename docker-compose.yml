@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    image: onwheels-backend:1.0
+    container_name: node_backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    image: onwheels-frontend:1.0
+    container_name: react_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    networks:
+      - app-network
+    environment:
+      - VITE_API_URL=http://localhost:3000
+
+networks:
+  app-network:
+    driver: bridge
